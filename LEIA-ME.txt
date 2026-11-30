@@ -1,0 +1,24 @@
+DINO ROGUELIKE — DEPLOY NO VERCEL
+
+O pacote contém:
+- index.html
+- api/dino-leaderboard.js
+
+COMO PUBLICAR NO PROJETO QUE JÁ EXISTE
+1. No repositório GitHub conectado ao seu projeto Vercel, substitua o index.html pelo deste pacote.
+2. Crie a pasta api na raiz do repositório.
+3. Dentro dela, adicione dino-leaderboard.js.
+4. Faça commit/push. O Vercel fará um novo deploy no mesmo projeto.
+
+VARIÁVEIS DE AMBIENTE
+Em Vercel > Project > Settings > Environment Variables, confirme:
+- SUPABASE_URL = URL do projeto Supabase (https://....supabase.co)
+- SUPABASE_ANON_KEY = chave anon/public ou publishable do Supabase
+
+A função também aceita SUPABASE_PUBLISHABLE_KEY ou NEXT_PUBLIC_SUPABASE_ANON_KEY como nome alternativo da chave.
+Depois de alterar variáveis, faça Redeploy para que a função receba os novos valores.
+
+IMPORTANTE
+- Não coloque SUPABASE_SERVICE_ROLE_KEY, senha do banco ou chave secret no HTML.
+- A tabela e a função SQL do ranking precisam já existir no Supabase. Use o arquivo dino_leaderboard_supabase.sql que foi fornecido anteriormente, se ainda não executou.
+- Esta integração usa a chave pública/anon no servidor e depende das permissões/RLS do SQL do ranking.
